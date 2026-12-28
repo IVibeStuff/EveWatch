@@ -9,6 +9,7 @@ Uses only the Python standard library. All data stays on your computer.
 Run it, then open http://localhost:8635 in your browser.
 """
 
+import ast
 import base64
 import calendar
 import hashlib
@@ -725,6 +726,17 @@ def structure_name(sid, tok):
     return _struct_names[sid]
 
 
+def clean_ship_name(name):
+    """ESI can send non-ASCII ship names as a Python 2 literal
+    (u'M\\xf5nuline'); turn those back into plain text."""
+    if re.fullmatch(r"""u(['"]).*\1""", name, re.S):
+        try:
+            return ast.literal_eval(name)
+        except (ValueError, SyntaxError):
+            pass
+    return name
+
+
 def active_ship(cid, tok):
     """Where the character is and what they're flying (needs the
     esi-location scopes; returns None for tokens added before those)."""
@@ -735,7 +747,7 @@ def active_ship(cid, tok):
                 "system_id": l["solar_system_id"],
                 "ship_item_id": s["ship_item_id"],
                 "ship_type_id": s["ship_type_id"],
-                "ship_name": s.get("ship_name", "")}
+                "ship_name": clean_ship_name(s.get("ship_name", ""))}
     except RuntimeError:
         return None
 
@@ -764,7 +776,7 @@ def char_card(char_id):
     return {"available": True, "system": sysrec["name"], "security": sec,
             "station": station, "docked": bool(station),
             "ship": sinfo["name"], "ship_type_id": ship["ship_type_id"],
-            "ship_name": ship.get("ship_name", "")}
+            "ship_name": clean_ship_name(ship.get("ship_name", ""))}
 
 
 def char_assets(char_id):

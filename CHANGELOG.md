@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+**Fixed**
+- Ship names with letters like õ show correctly when EVE's API sends them in escaped form (`u'M\xf5nuline'`).
+
 ## 2.0.0
 **New**
 - **Accomplishments tab** for the active character: skill-point and skill tiles, milestone medals (SP, skills at V, Elite certificates, Mastery V ships, battleship / Tech II / Tech III / capital pilot), "Next up" (the closest next certificate levels and ship masteries, with training time and + Plan), every certificate (Basic → Elite) grouped by area with what the next level needs, and ship masteries by ship class. Worked out from your skills and CCP's data — no new permissions.
